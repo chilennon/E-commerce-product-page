@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Frontend Mentor - E-commerce Product Page (Next.js + TypeScript)
 
-## Getting Started
+This is a production-grade, highly responsive solution to the [E-commerce product page challenge on Frontend Mentor](https://frontendmentor.io). This project focuses heavily on state synchronization across disparate layouts, custom accessible mechanics, and optimal layout performance using Next.js.
 
-First, run the development server:
+## 🚀 Key Architectural Focus: "Baptized in Fire" State Management
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Instead of building this project as a simple static design page, I architected this application to function like a real, scalable Software-as-a-Service (SaaS) tool.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+* **Single Source of Truth (State Lifting):** Master state parameters (quantities, image carousels, active baskets, overlay visibilities) were lifted entirely into the main parent engine (`app/page.tsx`). 
+* **Layout Synchronicity:** Because the backend logic state is unified, any action taken by a user on the mobile view instantly syncs across the system when scaled to a desktop resolution without data loss or memory leaks.
+* **Component Prop Injection:** Leveraging explicit TypeScript `Interfaces` to drill functional states (`React.Dispatch`) securely down into decoupled responsive view files.
+* **UX Safety Guards:** Applied absolute upper (99 items) and lower (0 items) logical bounds to counter states to safeguard the application UI from input anomalies.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🛠️ Built With
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+* **Framework:** Next.js (App Router)
+* **Language:** TypeScript
+* **Styling Engine:** Tailwind CSS
+* **Asset Optimization:** Next.js `<Image />` Component (WebP formatting, automatic layout shift prevention)
 
-## Learn More
+## ✨ Interactive Features Engineered
 
-To learn more about Next.js, take a look at the following resources:
+* **Dynamic Cart Management:** Conditionals render an empty basket vs. an active invoice panel calculating quantities and total multiplication prices dynamically (`.toFixed(2)`).
+* **Desktop Showroom Lightbox Modal:** Full-screen asset modal overlays utilizing element portals and event propagation barriers (`e.stopPropagation()`) to block unexpected bubble dismissal glitches.
+* **Responsive Mobile Drawer Navigation:** Smooth fading overlays using Tailwind transition properties combined with unclickable ghost pointers (`pointer-events-none`).
+* **Synced Thumbnail Image Carousel Gallery:** Linked image indices driving source generation arrays across both standard grid elements and the standalone overlay showroom.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ⚙️ How To Run Locally
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Clone this repository to your machine.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Run the local development server:
+   ```bash
+   npm run dev
+   ```
+4. Open [http://localhost:3000](http://localhost:3000) inside your web browser.
